@@ -107,167 +107,172 @@ const Chat = () => {
   const sidebarList = search.trim() ? results : conversations;
 
   return (
-    <div className="flex h-screen bg-[#0b141a] text-gray-200 overflow-hidden relative">
-      <ToastContainer onToastClick={openChatFromToast} />
+  <div 
+    className="flex bg-[#0b141a] text-gray-200 overflow-hidden relative"
+    style={{ height: "100dvh" }}
+  >
+    <ToastContainer onToastClick={openChatFromToast} />
 
-      {/* Sidebar */}
-      <div
-        className={`
-          w-full md:w-[380px] border-r border-[#222d34] flex flex-col
-          ${selectedUser ? "hidden md:flex" : "flex"}
-        `}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#202c33]">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 shrink-0 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-white">
-              {user?.name?.[0]?.toUpperCase()}
-            </div>
-            <div className="min-w-0">
-              <p className="font-semibold truncate">{user?.name}</p>
-              <p className="text-xs text-emerald-400">🦇 BatChit</p>
-            </div>
+    {/* Sidebar */}
+    <div
+      className={`
+        w-full md:w-[380px] border-r border-[#222d34] flex flex-col h-full
+        ${selectedUser ? "hidden md:flex" : "flex"}
+      `}
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between px-4 py-3 bg-[#202c33] shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 shrink-0 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-white">
+            {user?.name?.[0]?.toUpperCase()}
           </div>
-          <button
-            onClick={logout}
-            className="text-xs bg-red-600/80 hover:bg-red-600 px-3 py-1.5 rounded-full transition shrink-0"
-          >
-            Logout
-          </button>
+          <div className="min-w-0">
+            <p className="font-semibold truncate">{user?.name}</p>
+            <p className="text-xs text-emerald-400">🦇 BatChit</p>
+          </div>
         </div>
-
-        {/* Search */}
-        <div className="p-3">
-          <input
-            type="text"
-            placeholder="Search people by name..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-[#202c33] text-sm px-4 py-2.5 rounded-lg outline-none placeholder-gray-400 focus:ring-2 focus:ring-emerald-600"
-          />
-        </div>
-
-        {/* Conversations / Search Results */}
-        <div className="flex-1 overflow-y-auto">
-          {sidebarList.map((u) => (
-            <div
-              key={u._id}
-              onClick={() => setSelectedUser(u)}
-              className={`flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-[#202c33] transition ${
-                selectedUser?._id === u._id ? "bg-[#2a3942]" : ""
-              }`}
-            >
-              <div className="relative shrink-0">
-                <div className="w-11 h-11 rounded-full bg-gray-600 flex items-center justify-center font-bold text-white">
-                  {u.name[0].toUpperCase()}
-                </div>
-                {onlineUsers.includes(u._id) && (
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#111b21]" />
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium truncate">{u.name}</p>
-                <p className="text-xs text-gray-400 truncate">
-                  {u.lastMessage || u.status}
-                </p>
-              </div>
-            </div>
-          ))}
-
-          {search.trim() && results.length === 0 && (
-            <p className="text-center text-sm text-gray-500 mt-6">No users found</p>
-          )}
-          {!search.trim() && conversations.length === 0 && (
-            <p className="text-center text-sm text-gray-500 mt-6">
-              Search a name to start chatting
-            </p>
-          )}
-        </div>
+        <button
+          onClick={logout}
+          className="text-xs bg-red-600/80 hover:bg-red-600 px-3 py-1.5 rounded-full transition shrink-0"
+        >
+          Logout
+        </button>
       </div>
 
-      {/* Chat Window */}
-      <div
-        className={`
-          flex-1 flex-col
-          ${selectedUser ? "flex" : "hidden md:flex"}
-        `}
-      >
-        {selectedUser ? (
-          <>
-            {/* Chat header */}
-            <div className="flex items-center gap-3 px-3 md:px-5 py-3 bg-[#202c33] border-b border-[#222d34]">
-              <button
-                onClick={() => setSelectedUser(null)}
-                className="md:hidden text-xl px-1 text-gray-300"
-              >
-                ←
-              </button>
-              <div className="w-10 h-10 shrink-0 rounded-full bg-gray-600 flex items-center justify-center font-bold text-white">
-                {selectedUser.name[0].toUpperCase()}
-              </div>
-              <div className="min-w-0">
-                <p className="font-medium truncate">{selectedUser.name}</p>
-                <p className="text-xs text-gray-400">
-                  {onlineUsers.includes(selectedUser._id) ? "Online" : "Offline"}
-                </p>
-              </div>
-            </div>
+      {/* Search */}
+      <div className="p-3 shrink-0">
+        <input
+          type="text"
+          placeholder="Search people by name..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-full bg-[#202c33] text-sm px-4 py-2.5 rounded-lg outline-none placeholder-gray-400 focus:ring-2 focus:ring-emerald-600"
+        />
+      </div>
 
-            {/* Messages */}
-            <div
-              className="flex-1 overflow-y-auto p-3 md:p-6 space-y-2"
-              style={{
-                backgroundImage: "radial-gradient(#222d34 1px, transparent 1px)",
-                backgroundSize: "20px 20px",
-              }}
-            >
-              {messages.map((m) => (
-                <div
-                  key={m._id}
-                  className={`flex ${m.senderId === user._id ? "justify-end" : "justify-start"}`}
-                >
-                  <div
-                    className={`max-w-[85%] sm:max-w-xs px-4 py-2 rounded-2xl text-sm break-words ${
-                      m.senderId === user._id
-                        ? "bg-emerald-600 text-white rounded-br-sm"
-                        : "bg-[#202c33] text-gray-100 rounded-bl-sm"
-                    }`}
-                  >
-                    {m.text}
-                  </div>
-                </div>
-              ))}
-              <div ref={bottomRef} />
+      {/* Conversations / Search Results */}
+      <div className="flex-1 overflow-y-auto min-h-0">
+        {sidebarList.map((u) => (
+          <div
+            key={u._id}
+            onClick={() => setSelectedUser(u)}
+            className={`flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-[#202c33] transition ${
+              selectedUser?._id === u._id ? "bg-[#2a3942]" : ""
+            }`}
+          >
+            <div className="relative shrink-0">
+              <div className="w-11 h-11 rounded-full bg-gray-600 flex items-center justify-center font-bold text-white">
+                {u.name[0].toUpperCase()}
+              </div>
+              {onlineUsers.includes(u._id) && (
+                <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-[#111b21]" />
+              )}
             </div>
-
-            {/* Input */}
-            <div className="flex items-center gap-2 md:gap-3 px-3 md:px-5 py-3 md:py-4 bg-[#202c33]">
-              <input
-                type="text"
-                placeholder="Type a message"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-                className="flex-1 bg-[#2a3942] px-4 py-2.5 rounded-full text-sm outline-none placeholder-gray-400 min-w-0"
-              />
-              <button
-                onClick={sendMessage}
-                className="bg-emerald-600 hover:bg-emerald-700 w-10 h-10 shrink-0 rounded-full flex items-center justify-center transition"
-              >
-                ➤
-              </button>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium truncate">{u.name}</p>
+              <p className="text-xs text-gray-400 truncate">
+                {u.lastMessage || u.status}
+              </p>
             </div>
-          </>
-        ) : (
-          <div className="flex-1 flex-col items-center justify-center text-gray-500 hidden md:flex">
-            <p className="text-5xl mb-3">🦇</p>
-            <p className="text-xl font-semibold text-gray-300">BatChit</p>
-            <p className="text-sm mt-1">Search a name to start chatting</p>
           </div>
+        ))}
+
+        {search.trim() && results.length === 0 && (
+          <p className="text-center text-sm text-gray-500 mt-6">No users found</p>
+        )}
+        {!search.trim() && conversations.length === 0 && (
+          <p className="text-center text-sm text-gray-500 mt-6">
+            Search a name to start chatting
+          </p>
         )}
       </div>
     </div>
-  );
-};
 
+    {/* Chat Window */}
+    <div
+      className={`
+        flex-1 flex-col h-full
+        ${selectedUser ? "flex" : "hidden md:flex"}
+      `}
+    >
+      {selectedUser ? (
+        <>
+          {/* Chat header — sticky */}
+          <div className="flex items-center gap-3 px-3 md:px-5 py-3 bg-[#202c33] border-b border-[#222d34] shrink-0 sticky top-0 z-10">
+            <button
+              onClick={() => setSelectedUser(null)}
+              className="md:hidden text-xl px-1 text-gray-300"
+            >
+              ←
+            </button>
+            <div className="w-10 h-10 shrink-0 rounded-full bg-gray-600 flex items-center justify-center font-bold text-white">
+              {selectedUser.name[0].toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <p className="font-medium truncate">{selectedUser.name}</p>
+              <p className="text-xs text-gray-400">
+                {onlineUsers.includes(selectedUser._id) ? "Online" : "Offline"}
+              </p>
+            </div>
+          </div>
+
+          {/* Messages — scrollable middle */}
+          <div
+            className="flex-1 overflow-y-auto min-h-0 p-3 md:p-6 space-y-2"
+            style={{
+              backgroundImage: "radial-gradient(#222d34 1px, transparent 1px)",
+              backgroundSize: "20px 20px",
+            }}
+          >
+            {messages.map((m) => (
+              <div
+                key={m._id}
+                className={`flex ${m.senderId === user._id ? "justify-end" : "justify-start"}`}
+              >
+                <div
+                  className={`max-w-[85%] sm:max-w-xs px-4 py-2 rounded-2xl text-sm break-words ${
+                    m.senderId === user._id
+                      ? "bg-emerald-600 text-white rounded-br-sm"
+                      : "bg-[#202c33] text-gray-100 rounded-bl-sm"
+                  }`}
+                >
+                  {m.text}
+                </div>
+              </div>
+            ))}
+            <div ref={bottomRef} />
+          </div>
+
+          {/* Input — sticky bottom, with safe-area padding */}
+          <div
+            className="flex items-center gap-2 md:gap-3 px-3 md:px-5 py-3 md:py-4 bg-[#202c33] shrink-0"
+            style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+          >
+            <input
+              type="text"
+              placeholder="Type a message"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+              className="flex-1 bg-[#2a3942] px-4 py-2.5 rounded-full text-sm outline-none placeholder-gray-400 min-w-0"
+            />
+            <button
+              onClick={sendMessage}
+              className="bg-emerald-600 hover:bg-emerald-700 w-10 h-10 shrink-0 rounded-full flex items-center justify-center transition"
+            >
+              ➤
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="flex-1 flex-col items-center justify-center text-gray-500 hidden md:flex">
+          <p className="text-5xl mb-3">🦇</p>
+          <p className="text-xl font-semibold text-gray-300">BatChit</p>
+          <p className="text-sm mt-1">Search a name to start chatting</p>
+        </div>
+      )}
+    </div>
+  </div>
+);
+  
 export default Chat;
