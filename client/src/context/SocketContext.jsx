@@ -12,9 +12,9 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     if (!user) return;
 
-    const newSocket = io("http://localhost:5000", {
-      query: { userId: user._id },
-    });
+    const newSocket = io(import.meta.env.VITE_API_URL, {
+  query: { userId: user._id },
+});
 
     newSocket.on("onlineUsers", (users) => setOnlineUsers(users));
     setSocket(newSocket);
